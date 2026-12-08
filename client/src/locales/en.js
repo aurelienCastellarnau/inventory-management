@@ -1,6 +1,12 @@
 export default {
   // Navigation
   nav: {
+    reports: 'Reports',
+    collapseSidebar: 'Collapse sidebar',
+    expandSidebar: 'Expand sidebar',
+    openMenu: 'Open menu',
+    mainNavigation: 'Main navigation',
+    language: 'Language',
     overview: 'Overview',
     inventory: 'Inventory',
     orders: 'Orders',

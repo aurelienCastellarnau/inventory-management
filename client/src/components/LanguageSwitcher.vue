@@ -1,9 +1,12 @@
 <template>
-  <div class="language-switcher">
+  <div class="language-switcher" :class="{ collapsed }">
     <button
       class="language-button"
       @click="toggleDropdown"
       @blur="handleBlur"
+      :aria-label="`${t('nav.language')}: ${localeName}`"
+      :aria-expanded="isDropdownOpen"
+      :title="collapsed ? `${t('nav.language')}: ${localeName}` : undefined"
     >
       <svg
         width="20"
@@ -58,7 +61,9 @@
 import { ref } from 'vue'
 import { useI18n } from '../composables/useI18n'
 
-const { currentLocale, setLocale, availableLocales, localeName } = useI18n()
+defineProps({ collapsed: { type: Boolean, default: false } })
+
+const { t, currentLocale, setLocale, availableLocales, localeName } = useI18n()
 
 const isDropdownOpen = ref(false)
 
@@ -99,22 +104,22 @@ const selectLanguage = (locale) => {
   gap: 0.5rem;
   padding: 0.5rem 0.875rem;
   background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
   cursor: pointer;
   transition: all 0.2s ease;
   font-family: inherit;
-  font-size: 0.875rem;
-  color: #334155;
+  font-size: 14px;
+  color: var(--ink);
 }
 
 .language-button:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
+  background: var(--surface-2);
+  border-color: var(--line-strong);
 }
 
 .globe-icon {
-  color: #64748b;
+  color: var(--ink-2);
   flex-shrink: 0;
 }
 
@@ -123,7 +128,7 @@ const selectLanguage = (locale) => {
 }
 
 .chevron {
-  color: #64748b;
+  color: var(--ink-2);
   transition: transform 0.2s ease;
   flex-shrink: 0;
 }
@@ -138,7 +143,7 @@ const selectLanguage = (locale) => {
   right: 0;
   min-width: 160px;
   background: white;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--line);
   border-radius: 10px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
   z-index: 1000;
@@ -158,18 +163,18 @@ const selectLanguage = (locale) => {
   cursor: pointer;
   transition: background 0.15s ease;
   font-family: inherit;
-  font-size: 0.875rem;
+  font-size: 14px;
   font-weight: 500;
-  color: #334155;
+  color: var(--ink);
 }
 
 .dropdown-item:hover {
-  background: #f8fafc;
+  background: var(--surface-2);
 }
 
 .dropdown-item.active {
-  background: #eff6ff;
-  color: #2563eb;
+  background: var(--surface-2);
+  color: var(--info);
 }
 
 .language-name {
@@ -177,7 +182,14 @@ const selectLanguage = (locale) => {
 }
 
 .check-icon {
-  color: #2563eb;
+  color: var(--info);
   flex-shrink: 0;
 }
+/* Sidebar footer placement: full width, menu opens upward */
+.language-button { width: 100%; min-height: 40px; }
+.language-label { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dropdown-menu { top: auto; right: auto; left: 0; bottom: calc(100% + var(--space-2)); }
+.collapsed .language-button { justify-content: center; padding: var(--space-1) 0; }
+.collapsed .language-label,
+.collapsed .chevron { display: none; }
 </style>

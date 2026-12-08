@@ -1,6 +1,12 @@
 export default {
   // Navigation
   nav: {
+    reports: 'レポート',
+    collapseSidebar: 'サイドバーを閉じる',
+    expandSidebar: 'サイドバーを開く',
+    openMenu: 'メニューを開く',
+    mainNavigation: 'メインナビゲーション',
+    language: '言語',
     overview: '概要',
     inventory: '在庫',
     orders: '注文',
