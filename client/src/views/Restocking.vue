@@ -59,19 +59,19 @@
               <tr>
                 <th>{{ t('restocking.table.sku') }}</th>
                 <th>{{ t('restocking.table.item') }}</th>
-                <th>{{ t('restocking.table.quantity') }}</th>
-                <th>{{ t('restocking.table.unitCost') }}</th>
-                <th>{{ t('restocking.table.lineCost') }}</th>
+                <th class="num">{{ t('restocking.table.quantity') }}</th>
+                <th class="num">{{ t('restocking.table.unitCost') }}</th>
+                <th class="num">{{ t('restocking.table.lineCost') }}</th>
                 <th>{{ t('restocking.table.leadTime') }}</th>
               </tr>
             </thead>
             <tbody>
               <tr v-for="item in items" :key="item.item_sku">
-                <td><strong>{{ item.item_sku }}</strong></td>
+                <td class="nowrap"><strong>{{ item.item_sku }}</strong></td>
                 <td>{{ translateProductName(item.item_name) }}</td>
-                <td>{{ item.quantity }}</td>
-                <td>{{ money(item.unit_cost) }}</td>
-                <td>{{ money(item.line_cost) }}</td>
+                <td class="num">{{ item.quantity }}</td>
+                <td class="num">{{ money(item.unit_cost) }}</td>
+                <td class="num">{{ money(item.line_cost) }}</td>
                 <td>{{ t('restocking.days', { count: item.lead_time_days }) }}</td>
               </tr>
             </tbody>
@@ -190,27 +190,28 @@ onMounted(initialize)
 
 <style scoped>
 .budget-value {
-  font-size: 1.5rem;
-  color: #0f172a;
+  font-size: 30px;
+  color: var(--ink);
 }
 
 .budget-slider {
   width: 100%;
-  accent-color: #2563eb;
+  accent-color: var(--ink);
   cursor: pointer;
 }
 
 .slider-range {
   display: flex;
   justify-content: space-between;
-  color: #64748b;
-  font-size: 0.813rem;
+  color: var(--ink-2);
+  font-size: 14px;
 }
 
 .place-order,
 .retry {
   padding: 0.625rem 1.25rem;
-  background: #2563eb;
+  min-height: 40px;
+  background: var(--ink);
   color: white;
   border: none;
   border-radius: 6px;
@@ -224,7 +225,8 @@ onMounted(initialize)
 }
 
 .place-order:disabled {
-  background: #cbd5e1;
+  background: var(--line);
+  color: var(--ink-2);
   cursor: not-allowed;
 }
 
@@ -233,31 +235,31 @@ onMounted(initialize)
   justify-content: flex-end;
   gap: 2rem;
   padding-top: 1rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--line);
 }
 
 .totals dt {
-  color: #64748b;
-  font-size: 0.75rem;
+  color: var(--ink-2);
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
 }
 
 .totals dd {
-  color: #0f172a;
-  font-size: 1.25rem;
-  font-weight: 700;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
   text-align: right;
 }
 
 .success-message {
-  background: #d1fae5;
-  border: 1px solid #a7f3d0;
+  background: var(--success-tint);
+  border: 1px solid var(--line);
   color: #065f46;
   padding: 1rem;
-  border-radius: 8px;
+  border-radius: 6px;
   margin: 1rem 0;
-  font-size: 0.938rem;
+  font-size: 14px;
 }
 
 .success-message a {

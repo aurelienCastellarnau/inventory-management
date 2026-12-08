@@ -137,7 +137,7 @@ const getStockBadgeClass = (stockLevel) => {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--overlay);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -147,8 +147,8 @@ const getStockBadgeClass = (stockLevel) => {
 
 .modal-container {
   background: white;
-  border-radius: 12px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+  box-shadow: var(--shadow-float);
   max-width: 700px;
   width: 100%;
   max-height: 90vh;
@@ -162,20 +162,20 @@ const getStockBadgeClass = (stockLevel) => {
   align-items: center;
   justify-content: space-between;
   padding: 1.5rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--line);
 }
 
 .modal-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #0f172a;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
   letter-spacing: -0.025em;
 }
 
 .close-button {
   background: none;
   border: none;
-  color: #64748b;
+  color: var(--ink-2);
   cursor: pointer;
   padding: 0.5rem;
   display: flex;
@@ -186,8 +186,8 @@ const getStockBadgeClass = (stockLevel) => {
 }
 
 .close-button:hover {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--surface-2);
+  color: var(--ink);
 }
 
 .modal-body {
@@ -201,15 +201,15 @@ const getStockBadgeClass = (stockLevel) => {
   align-items: center;
   gap: 1.25rem;
   padding-bottom: 1.5rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--line);
   margin-bottom: 2rem;
 }
 
 .product-icon {
   width: 64px;
   height: 64px;
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-  border-radius: 12px;
+  background: var(--ink);
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -223,22 +223,22 @@ const getStockBadgeClass = (stockLevel) => {
 }
 
 .product-name {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #0f172a;
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--ink);
   margin: 0 0 0.5rem 0;
 }
 
 .product-sku {
-  font-size: 0.875rem;
-  color: #64748b;
+  font-size: 14px;
+  color: var(--ink-2);
   font-family: 'Monaco', 'Courier New', monospace;
 }
 
 .stock-badge {
   padding: 0.5rem 1rem;
   border-radius: 6px;
-  font-size: 0.875rem;
+  font-size: 14px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.025em;
@@ -246,17 +246,17 @@ const getStockBadgeClass = (stockLevel) => {
 }
 
 .stock-badge.success {
-  background: #d1fae5;
+  background: var(--success-tint);
   color: #065f46;
 }
 
 .stock-badge.warning {
-  background: #fed7aa;
+  background: var(--warning-tint);
   color: #92400e;
 }
 
 .stock-badge.danger {
-  background: #fecaca;
+  background: var(--danger-tint);
   color: #991b1b;
 }
 
@@ -273,22 +273,22 @@ const getStockBadgeClass = (stockLevel) => {
 }
 
 .info-label {
-  font-size: 0.813rem;
+  font-size: 14px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #64748b;
+  color: var(--ink-2);
 }
 
 .info-value {
-  font-size: 0.938rem;
-  color: #0f172a;
+  font-size: 14px;
+  color: var(--ink);
   font-weight: 500;
 }
 
 .modal-footer {
   padding: 1.5rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--line);
   display: flex;
   justify-content: flex-end;
   gap: 0.75rem;
@@ -296,20 +296,20 @@ const getStockBadgeClass = (stockLevel) => {
 
 .btn-secondary {
   padding: 0.625rem 1.25rem;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
   font-weight: 500;
-  font-size: 0.875rem;
-  color: #334155;
+  font-size: 14px;
+  color: var(--ink);
   cursor: pointer;
   transition: all 0.15s ease;
   font-family: inherit;
 }
 
 .btn-secondary:hover {
-  background: #e2e8f0;
-  border-color: #cbd5e1;
+  background: var(--line);
+  border-color: var(--line-strong);
 }
 
 /* Modal transition animations */

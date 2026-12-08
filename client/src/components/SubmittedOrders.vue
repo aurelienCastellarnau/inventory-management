@@ -14,7 +14,7 @@
             <th>{{ t('orders.table.orderNumber') }}</th>
             <th>{{ t('orders.table.status') }}</th>
             <th>{{ t('orders.table.items') }}</th>
-            <th>{{ t('orders.table.totalValue') }}</th>
+            <th class="num">{{ t('orders.table.totalValue') }}</th>
             <th>{{ t('orders.table.orderDate') }}</th>
             <th>{{ t('submittedOrders.leadTime') }}</th>
             <th>{{ t('orders.table.expectedDelivery') }}</th>
@@ -22,7 +22,7 @@
         </thead>
         <tbody>
           <tr v-for="order in orders" :key="order.id">
-            <td><strong>{{ order.order_number }}</strong></td>
+            <td class="nowrap"><strong>{{ order.order_number }}</strong></td>
             <td>
               <span class="badge info">{{ t(`status.${order.status.toLowerCase()}`) }}</span>
             </td>
@@ -34,10 +34,10 @@
                 </li>
               </ul>
             </td>
-            <td><strong>{{ formatCurrencyWithDecimals(order.total_cost, currentCurrency, 2) }}</strong></td>
-            <td>{{ formatDate(order.order_date) }}</td>
+            <td class="num"><strong>{{ formatCurrencyWithDecimals(order.total_cost, currentCurrency, 2) }}</strong></td>
+            <td class="nowrap">{{ formatDate(order.order_date) }}</td>
             <td>{{ t('restocking.days', { count: order.lead_time_days }) }}</td>
-            <td>{{ formatDate(order.expected_delivery) }}</td>
+            <td class="nowrap">{{ formatDate(order.expected_delivery) }}</td>
           </tr>
         </tbody>
       </table>
@@ -87,7 +87,7 @@ onMounted(async () => {
 
 .quantity {
   margin-left: 0.5rem;
-  color: #64748b;
+  color: var(--ink-2);
   white-space: nowrap;
 }
 </style>

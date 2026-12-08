@@ -251,7 +251,7 @@ export default {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--overlay);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -260,8 +260,8 @@ export default {
 
 .modal-container {
   background: white;
-  border-radius: 12px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  box-shadow: var(--shadow-float);
   width: 90%;
   max-width: 700px;
   max-height: 85vh;
@@ -278,20 +278,20 @@ export default {
   justify-content: space-between;
   align-items: center;
   padding: 1.5rem 2rem;
-  border-bottom: 2px solid #e2e8f0;
+  border-bottom: 2px solid var(--line);
 }
 
 .modal-title {
-  font-size: 1.5rem;
+  font-size: 30px;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--ink);
   margin: 0;
 }
 
 .close-button {
   background: none;
   border: none;
-  color: #64748b;
+  color: var(--ink-2);
   cursor: pointer;
   padding: 0.5rem;
   display: flex;
@@ -302,8 +302,8 @@ export default {
 }
 
 .close-button:hover {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--surface-2);
+  color: var(--ink);
 }
 
 .modal-body {
@@ -314,7 +314,7 @@ export default {
 
 .modal-footer {
   padding: 1.5rem 2rem;
-  border-top: 2px solid #e2e8f0;
+  border-top: 2px solid var(--line);
   display: flex;
   justify-content: flex-end;
   gap: 1rem;
@@ -322,23 +322,23 @@ export default {
 
 .btn-secondary {
   padding: 0.75rem 1.5rem;
-  background: #f1f5f9;
-  color: #475569;
+  background: var(--surface-2);
+  color: var(--ink-2);
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .btn-secondary:hover {
-  background: #e2e8f0;
+  background: var(--line);
 }
 
 /* Task Form */
 .task-form {
-  background: #f8fafc;
-  border-radius: 12px;
+  background: var(--surface-2);
+  border-radius: 10px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
 }
@@ -370,17 +370,17 @@ export default {
 }
 
 label {
-  font-size: 0.875rem;
+  font-size: 14px;
   font-weight: 600;
-  color: #475569;
+  color: var(--ink-2);
 }
 
 .task-input,
 .task-select {
   padding: 0.75rem;
-  border: 2px solid #e2e8f0;
-  border-radius: 8px;
-  font-size: 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 14px;
   transition: border-color 0.2s ease;
   font-family: inherit;
 }
@@ -388,7 +388,7 @@ label {
 .task-input:focus,
 .task-select:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: var(--ink);
 }
 
 .task-select {
@@ -398,10 +398,10 @@ label {
 
 .task-add-btn {
   padding: 0.75rem 1.75rem;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--ink);
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   font-weight: 600;
   cursor: pointer;
   transition: transform 0.2s ease, opacity 0.2s ease;
@@ -420,15 +420,15 @@ label {
 
 .tasks-divider {
   height: 1px;
-  background: #e2e8f0;
+  background: var(--line);
   margin: 2rem 0;
 }
 
 .no-tasks {
   text-align: center;
   padding: 3rem;
-  color: #64748b;
-  font-size: 1.1rem;
+  color: var(--ink-2);
+  font-size: 18px;
   font-style: italic;
 }
 
@@ -440,27 +440,27 @@ label {
 
 .task-item {
   background: white;
-  border: 2px solid #e2e8f0;
+  border: 1px solid var(--line);
   border-radius: 10px;
   padding: 1rem 1.25rem;
   transition: all 0.2s ease;
 }
 
 .task-item:hover {
-  border-color: #cbd5e1;
+  border-color: var(--line-strong);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .task-item.priority-high {
-  border-left: 4px solid #dc2626;
+  border-left: 4px solid var(--danger);
 }
 
 .task-item.priority-medium {
-  border-left: 4px solid #f59e0b;
+  border-left: 4px solid var(--warning);
 }
 
 .task-item.priority-low {
-  border-left: 4px solid #2563eb;
+  border-left: 4px solid var(--info);
 }
 
 .task-item.completed {
@@ -486,7 +486,7 @@ label {
   width: 20px;
   height: 20px;
   cursor: pointer;
-  accent-color: #667eea;
+  accent-color: var(--ink);
   flex-shrink: 0;
 }
 
@@ -494,25 +494,25 @@ label {
   flex: 1;
   cursor: pointer;
   user-select: none;
-  color: #0f172a;
-  font-size: 1rem;
+  color: var(--ink);
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
 }
 
 .task-item.completed .task-title {
   text-decoration: line-through;
-  color: #94a3b8;
+  color: var(--ink-2);
 }
 
 .task-delete-btn {
   width: 28px;
   height: 28px;
-  background: #ef4444;
+  background: var(--danger);
   color: white;
   border: none;
   border-radius: 6px;
-  font-size: 1.25rem;
+  font-size: 18px;
   line-height: 1;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -524,7 +524,7 @@ label {
 }
 
 .task-delete-btn:hover {
-  background: #dc2626;
+  background: var(--danger);
   transform: scale(1.1);
 }
 
@@ -535,7 +535,7 @@ label {
 }
 
 .priority-badge {
-  font-size: 0.688rem;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   padding: 0.25rem 0.625rem;
@@ -544,17 +544,17 @@ label {
 }
 
 .priority-badge.high {
-  background: #fecaca;
+  background: var(--danger-tint);
   color: #991b1b;
 }
 
 .priority-badge.medium {
-  background: #fed7aa;
+  background: var(--warning-tint);
   color: #92400e;
 }
 
 .priority-badge.low {
-  background: #dbeafe;
+  background: var(--info-tint);
   color: #1e40af;
 }
 
@@ -562,16 +562,16 @@ label {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.813rem;
-  color: #64748b;
+  font-size: 14px;
+  color: var(--ink-2);
 }
 
 .task-due-date svg {
-  color: #94a3b8;
+  color: var(--ink-2);
 }
 
 .status-badge {
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 600;
   padding: 0.25rem 0.625rem;
   border-radius: 4px;
@@ -579,22 +579,22 @@ label {
 }
 
 .status-badge.overdue {
-  background: #fecaca;
+  background: var(--danger-tint);
   color: #991b1b;
 }
 
 .status-badge.urgent {
-  background: #fed7aa;
+  background: var(--warning-tint);
   color: #92400e;
 }
 
 .status-badge.upcoming {
-  background: #dbeafe;
+  background: var(--info-tint);
   color: #1e40af;
 }
 
 .status-badge.completed {
-  background: #d1fae5;
+  background: var(--success-tint);
   color: #065f46;
 }
 
